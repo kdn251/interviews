@@ -51,6 +51,7 @@
 
 ## Live Mock Interviews
 * [The Daily Byte](https://thedailybyte.dev/mock-interview)
+* * [ManyOffer - Free interview question bank](https://manyoffer.com/tools/interview-questions) - 146 interview questions with answer outlines, free and no registration.
 
 ## Live Coding Practice
 * [The Daily Byte](https://thedailybyte.dev/?ref=kevin)
