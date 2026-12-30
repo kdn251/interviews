@@ -4,6 +4,9 @@
  * is "fetch the jth bit of A[i]," which takes constant time. Write code to find the missing
  * integer. Can you do it in O(n) time? */
 
+import java.math.BigInteger;
+import java.util.ArrayList;
+
 public class FindMissingInteger {
 	public int findMissing(ArrayList<BigInteger> array) {
 		/* start from the least significant bit, and work our way up */
@@ -11,14 +14,14 @@ public class FindMissingInteger {
 	}
 
 	public int findMissing(ArrayList<BigInteger> input, int column) {
-		if(column >= BigInteger.INTEGER_SIZE) { //we're done!
+		if(input.isEmpty()) {
 			return 0;
 		}
 		ArrayList<BigInteger> oneBits = new ArrayList<BigInteger>(input.size() / 2);
 		ArrayList<BigInteger> zeroBits = new ArrayList<BigInteger>(input.size() / 2);
 
 		for(BigInteger t : input) {
-			if(t.fetch(column) == 0) {
+			if(!t.testBit(column)) {
 				zeroBits.add(t);
 			}
 			else {
