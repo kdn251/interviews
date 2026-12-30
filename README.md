@@ -305,7 +305,10 @@ or equal to those of the children and the lowest key is in the root node
     * V = 6  | 2 coins used (16 - 10 = 6)
     * V = 1  | 3 coins used (6 - 5 = 1)
     * V = 0  | 4 coins used (1 - 1 = 0)
-    * Using this algorithm, we arrive at a total of 4 coins which is optimal
+    * For 41 cents, the greedy choice gives an optimal solution of 25 + 10 + 5 + 1.
+    * The result depends on the denominations. With coins worth 1, 3, and 4 cents, making 6 cents greedily takes three coins
+      (4 + 1 + 1), but two coins suffice (3 + 3). For arbitrary denominations, see the
+      [dynamic programming solution](leetcode/dynamic-programming/CoinChange.java).
 
 ## Bitmasks
 * Bitmasking is a technique used to perform operations at the bit level. Leveraging bitmasks often leads to faster runtime complexity and
