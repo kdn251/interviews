@@ -1,3 +1,7 @@
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
 // Given an array S of n integers, are there elements a, b, c in S such that a + b + c = 0? Find all unique triplets in the array which gives the sum of zero.
 
 // Note: The solution set must not contain duplicate triplets.
@@ -10,7 +14,7 @@
 //   [-1, -1, 2]
 // ]
 
-public class 3Sum {
+class ThreeSum {
     public List<List<Integer>> threeSum(int[] nums) {
         List<List<Integer>>  result = new ArrayList<>();
 
@@ -23,10 +27,10 @@ public class 3Sum {
 
             int j = i + 1;
             int k = nums.length - 1;
-            int target = -nums[i];
 
             while(j < k) {
-                if(nums[j] + nums[k] == target) {
+                long sum = (long) nums[i] + nums[j] + nums[k];
+                if(sum == 0) {
                     ArrayList<Integer> temp = new ArrayList<Integer>();
 
                     temp.add(nums[i]);
@@ -45,7 +49,7 @@ public class 3Sum {
                     while(j < k && nums[k] == nums[k + 1]) {
                         k--;
                     }
-                } else if(nums[j] + nums[k] > target) {
+                } else if(sum > 0) {
                     k--;
                 } else {
                     j++;

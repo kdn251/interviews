@@ -1,3 +1,5 @@
+import java.util.Arrays;
+
 // Given an array of n integers nums and a target, find the number of index triplets i, j, k with 0 <= i < j < k < n that satisfy the condition nums[i] + nums[j] + nums[k] < target.
 
 // For example, given nums = [-2, 0, 1, 3], and target = 2.
@@ -10,7 +12,7 @@
 // Follow up:
     // Could you solve it in O(n2) runtime?
 
-public class 3SumSmaller {
+class ThreeSumSmaller {
     public int threeSumSmaller(int[] nums, int target) {
         //initialize total count to zero
         int count = 0;
@@ -29,15 +31,15 @@ public class 3SumSmaller {
             //while left index < right index
             while(left < right) {
                 //if the 3 indices add to less than the target increment count
-                if(nums[i] + nums[left] + nums[right] < target) {
+                if((long) nums[i] + nums[left] + nums[right] < target) {
                     //increment the count by the distance between left and right because the array is sorted
                     count += right - left;
                     
-                    //decrement right pointer
+                    //increment left pointer
                     left++;
                 } else {
-                    //if they sum to a value greater than target...
-                    //increment left pointer
+                    //if the sum is at least the target...
+                    //decrement right pointer
                     right--;
                 }
             }
