@@ -4,34 +4,39 @@
 
 // T is "ece" which its length is 3.
 
+import java.util.HashMap;
+import java.util.Map;
+
 public class LongestSubstringWithAtMostKDistinctCharacters {
     public int lengthOfLongestSubstringKDistinct(String s, int k) {
-        int[] count = new int[256];     // there are 256 ASCII characters in the world
-
-        int i = 0;  // i will be behind j
-        int num = 0;
-        int res = 0;
-
-        for (int j = 0; j < s.length(); j++) {
-            if (count[s.charAt(j)] == 0) {    // if count[s.charAt(j)] == 0, we know that it is a distinct character
-                num++;
-            }
-
-            count[s.charAt(j)]++;
-
-            while (num > k && i < s.length()) {     // sliding window
-                count[s.charAt(i)]--;
-
-                if (count[s.charAt(i)] == 0){ 
-                    num--;
-                }
-
-                i++;
-            }
-
-            res = Math.max(res, j - i + 1);
+        if (k <= 0) {
+            return 0;
         }
 
-        return res;
+        Map<Integer, Integer> counts = new HashMap<>();
+        int left = 0;
+        int length = 0;
+        int longest = 0;
+
+        // The offsets count UTF-16 units, but the window length counts code points.
+        for (int right = 0; right < s.length();) {
+            int next = s.codePointAt(right);
+            right += Character.charCount(next);
+            counts.merge(next, 1, Integer::sum);
+            length++;
+
+            while (counts.size() > k) {
+                int first = s.codePointAt(left);
+                left += Character.charCount(first);
+                if (counts.merge(first, -1, Integer::sum) == 0) {
+                    counts.remove(first);
+                }
+                length--;
+            }
+
+            longest = Math.max(longest, length);
+        }
+
+        return longest;
     }
 }
